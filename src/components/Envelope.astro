@@ -695,21 +695,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     padding-bottom: clamp(14px, 3vh, 26px) !important;
   }
 
-  .cover-center::before {
-    content: "";
-    position: absolute;
-    top: -165px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 145%;
-    height: 330px;
-    border-radius: 0 0 50% 50%;
-    background: #f5effd;
-    box-shadow: none !important;
-    filter: none !important;
-    z-index: 0;
-    pointer-events: none;
-  }
+  
 
   .cover-title-img {
     margin-top: clamp(28px, 6vh, 52px) !important;
@@ -736,6 +722,54 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     z-index: 2;
   }
 
+  .dedication,
+  .cover-dedication,
+  .wax-seal {
+    display: none !important;
+  }
+
+  /* --- Portada limpia, fondo 100% blanco puro sin solapa lila --- */
+  .cover-center {
+    background: #FFFFFF !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: clamp(24px, 5vh, 46px) 18px clamp(18px, 3vh, 28px) !important;
+    height: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .cover-center::before,
+  .cover-center::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+
+  .cover-title-img {
+    margin-top: clamp(16px, 3vh, 32px) !important;
+    width: min(86%, 320px) !important;
+    height: auto !important;
+    max-height: clamp(130px, 26vh, 220px) !important;
+    object-fit: contain !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .cover-bow-img {
+    width: clamp(80px, 22vw, 110px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: clamp(14px, 3vh, 28px) auto !important;
+    display: block !important;
+    filter: none !important;
+  }
+
+  /* Ocultar definitivamente textos no deseados */
   .dedication,
   .cover-dedication,
   .wax-seal {
@@ -919,6 +953,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
