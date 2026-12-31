@@ -854,3 +854,16 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 
 
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("span, p, small, div").forEach((el) => {
+      if (el.children.length === 0) {
+        const t = (el.textContent || "").trim();
+        if (/^\d+\s*\/\s*\d+$/.test(t) || /^2026\s*2027$/.test(t)) {
+          el.style.display = "none";
+        }
+      }
+    });
+  });
+</script>
