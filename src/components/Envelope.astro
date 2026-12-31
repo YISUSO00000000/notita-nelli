@@ -517,6 +517,20 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     box-shadow: none;
     padding: 4px 10px;
   }
+
+  .cover-flap,
+  .cover-flap-line,
+  .envelope-flap,
+  .envelope-flap-curve,
+  .cover::before,
+  .cover::after,
+  .page-cover::before,
+  .page-cover::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    background: none !important;
+  }
 </style>
 
 <script>
@@ -657,6 +671,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
