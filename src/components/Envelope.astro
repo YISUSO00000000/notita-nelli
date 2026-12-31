@@ -783,22 +783,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     z-index: 1 !important;
   }
 
-  .cover-center::before {
-    content: "" !important;
-    position: absolute !important;
-    top: -195px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: 148% !important;
-    height: 410px !important;
-    border-radius: 0 0 52% 52% !important;
-    background: #F7F2FD !important;
-    box-shadow: none !important;
-    filter: none !important;
-    border: none !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-  }
+  
 
   .cover-center::after {
     display: none !important;
@@ -838,6 +823,25 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cover-dedication,
   .wax-seal {
     display: none !important;
+  }
+
+  /* --- Solo la línea curva de la pestaña del sobre (sin relleno ni sombra) --- */
+  .cover-center::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -195px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 148% !important;
+    height: 410px !important;
+    border-radius: 0 0 52% 52% !important;
+    background: transparent !important;
+    border: 1.5px solid transparent !important;
+    border-bottom-color: #EAE0F8 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
   }
 </style>
 
@@ -1017,6 +1021,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
