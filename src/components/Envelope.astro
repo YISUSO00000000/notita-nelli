@@ -475,6 +475,36 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     background: var(--borde-lila);
   }
   .dot.active { background: var(--morado-titulo); transform: scale(1.25); }
+
+  @media (max-width: 640px) {
+    .book-app {
+      padding: 0;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    .book-frame {
+      max-width: 100%;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--papel-crema);
+    }
+
+    .book-sheet {
+      min-height: 100dvh;
+      height: 100dvh;
+      border: none;
+      border-radius: 0;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+  }
 </style>
 
 <script>
@@ -615,3 +645,4 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
