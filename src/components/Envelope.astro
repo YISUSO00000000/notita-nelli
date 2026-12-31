@@ -502,12 +502,13 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     }
   }
 
-  .next-img {
+    .next-img {
     width: min(74vw, 240px);
     height: auto;
     display: block;
     margin: 0 auto;
     pointer-events: none;
+    filter: brightness(0) saturate(100%) invert(39%) sepia(65%) saturate(1874%) hue-rotate(234deg) brightness(96%) contrast(94%);
   }
 
   .primary-btn:has(.next-img) {
@@ -656,6 +657,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
