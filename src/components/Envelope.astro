@@ -716,8 +716,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .cover-center #openBookBtn {
-    margin-top: auto !important;
-    padding-bottom: clamp(6px, 1.5vh, 14px);
+    margin-top: auto !important; margin-bottom: clamp(-14px, -2vh, -6px) !important;
+    padding-bottom: 0 !important;
     position: relative;
     z-index: 2;
   }
@@ -895,7 +895,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cover-center #openBookBtn {
     position: relative !important;
     z-index: 2 !important;
-    margin-top: auto !important;
+    margin-top: auto !important; margin-bottom: clamp(-14px, -2vh, -6px) !important;
   }
 
   .dedication,
@@ -1081,6 +1081,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
