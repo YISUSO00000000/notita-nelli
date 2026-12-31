@@ -543,6 +543,63 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     background: transparent !important;
     mix-blend-mode: multiply;
   }
+
+  .nav-btn,
+  .prev-btn,
+  .next-btn,
+  button[data-nav],
+  .book-nav button {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1.5px solid #C4B5FD;
+    background: #FFFFFF;
+    color: #6D28D9;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  }
+
+  .nav-btn:hover:not(:disabled),
+  .prev-btn:hover:not(:disabled),
+  .next-btn:hover:not(:disabled),
+  button[data-nav]:hover:not(:disabled),
+  .book-nav button:hover:not(:disabled) {
+    background: #F5F3FF;
+    border-color: #8B5CF6;
+    color: #5B21B6;
+  }
+
+  .nav-btn:active:not(:disabled),
+  .prev-btn:active:not(:disabled),
+  .next-btn:active:not(:disabled),
+  button[data-nav]:active:not(:disabled),
+  .book-nav button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .nav-btn:disabled,
+  .prev-btn:disabled,
+  .next-btn:disabled,
+  button[data-nav]:disabled,
+  .book-nav button:disabled {
+    background: #FAF9FF;
+    border-color: #E9E5F5;
+    color: #B8B2C8;
+    cursor: default;
+    opacity: 1;
+  }
 </style>
 
 <script>
@@ -683,6 +740,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
