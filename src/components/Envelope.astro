@@ -100,8 +100,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
               <button type="button" class="choice-btn" data-choice="¡Claro que sí! ☺️">¡Claro que sí! ☺️</button>
             </div>
             <textarea
-              id="extraNote"
-              rows="2"
+              id="extraNote" rows="1"
               placeholder="Opcional: escríbele algo aquí..."
             ></textarea>
             <button type="submit" class="primary-btn full">Guardar respuesta</button>
@@ -147,18 +146,26 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   html, body {
     margin: 0;
-    min-height: 100%;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
     background: var(--lila-suave);
     color: var(--tinta-oscura);
     font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
   }
 
   .book-app {
-    min-height: 100dvh;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(10px, 2.5vw, 24px);
+    padding: clamp(8px, 2.2vh, 24px);
     background:
       radial-gradient(circle at 18% 15%, rgba(255,255,255,0.6), transparent 52%),
       var(--lila-suave);
@@ -166,25 +173,33 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   .book-frame {
     width: 100%;
+    height: 100%;
     max-width: 560px;
+    max-height: 820px;
     background: var(--morado-titulo);
-    padding: 8px;
+    padding: clamp(5px, 1vw, 8px);
     border-radius: 24px;
     box-shadow: 0 24px 55px rgba(74, 63, 82, 0.16);
+    display: flex;
+    overflow: hidden;
   }
 
   .book-sheet {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
     background: var(--papel-crema);
     border-radius: 18px;
     border: 1.5px solid var(--borde-lila);
-    padding: clamp(14px, 3vw, 24px);
+    padding: clamp(10px, 2.2vh, 22px) clamp(12px, 3vw, 24px);
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    min-height: min(640px, 86dvh);
+    gap: clamp(6px, 1.4vh, 14px);
   }
 
   .top-bar {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -192,7 +207,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .page-indicator {
-    font-size: 0.82rem;
+    font-size: clamp(0.75rem, 1.8vh, 0.85rem);
     font-weight: 500;
     color: var(--morado-oscuro);
     letter-spacing: 0.08em;
@@ -205,9 +220,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     background: #fff;
     color: var(--morado-oscuro);
     border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
+    padding: clamp(4px, 0.7vh, 6px) 11px;
+    font-size: clamp(0.72rem, 1.7vh, 0.8rem);
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .pill-btn.ghost { background: transparent; }
@@ -215,20 +231,26 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .pages-viewport {
     position: relative;
     flex: 1;
+    min-height: 0;
+    overflow: hidden;
     display: grid;
   }
 
   .book-page {
     grid-area: 1 / 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
     opacity: 0;
-    transform: translateX(18px) scale(0.99);
+    transform: translateX(14px) scale(0.99);
     pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 12px;
-    padding: 8px 4px;
+    align-items: center;
+    gap: clamp(6px, 1.5vh, 13px);
+    padding: clamp(2px, 0.8vh, 8px) 2px;
     text-align: center;
   }
 
@@ -239,43 +261,50 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .tag {
-    font-size: 0.72rem;
+    font-size: clamp(0.64rem, 1.4vh, 0.74rem);
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--morado-oscuro);
+    flex-shrink: 0;
   }
 
   h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    font-size: clamp(1.35rem, 3.6vh, 2.25rem);
     color: var(--morado-titulo);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.08;
+    flex-shrink: 0;
   }
 
   p {
     margin: 0;
-    line-height: 1.72;
-    font-size: clamp(0.94rem, 2.4vw, 1.03rem);
+    line-height: clamp(1.35, 1.95vh, 1.72);
+    font-size: clamp(0.82rem, 2.05vh, 1.02rem);
+    max-width: 48ch;
   }
 
   .cover-center {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: clamp(8px, 1.8vh, 16px);
   }
 
   .kicker {
     font-family: var(--font-display);
     font-style: italic;
     color: var(--morado-oscuro);
-    font-size: 1.1rem;
+    font-size: clamp(0.9rem, 2.2vh, 1.12rem);
   }
 
   .cover-title-img {
     width: min(82%, 340px);
+    max-height: clamp(110px, 24vh, 220px);
     height: auto;
     object-fit: contain;
   }
@@ -283,7 +312,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .dedication {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 1.15rem;
+    font-size: clamp(0.95rem, 2.3vh, 1.18rem);
     color: var(--morado-oscuro);
   }
 
@@ -298,104 +327,114 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .primary-btn {
     background: var(--morado-titulo);
     color: #fff;
-    padding: 11px 24px;
-    font-size: 0.94rem;
+    padding: clamp(8px, 1.4vh, 12px) clamp(18px, 4vw, 26px);
+    font-size: clamp(0.84rem, 2vh, 0.96rem);
     font-weight: 500;
     box-shadow: 0 8px 20px rgba(126, 87, 181, 0.28);
+    flex-shrink: 0;
   }
 
-  .primary-btn:hover { background: var(--morado-oscuro); transform: translateY(-2px); }
+  .primary-btn:hover { background: var(--morado-oscuro); transform: translateY(-1px); }
   .primary-btn.full { width: 100%; }
 
   .paper-note, .letter-card {
-    background: rgba(255, 255, 255, 0.62);
+    width: 100%;
+    max-height: 100%;
+    background: rgba(255, 255, 255, 0.65);
     border: 1px solid var(--borde-lila);
     border-radius: 16px;
-    padding: 20px 18px;
+    padding: clamp(12px, 2.5vh, 22px) clamp(12px, 3vw, 20px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    position: relative;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 1.6vh, 14px);
   }
 
   .wax-seal {
-    align-self: center;
-    width: 38px;
-    height: 38px;
+    width: clamp(30px, 5vh, 40px);
+    height: clamp(30px, 5vh, 40px);
     border-radius: 50%;
     background: var(--morado-titulo);
     color: #fff;
     display: grid;
     place-items: center;
-    font-size: 1rem;
+    font-size: clamp(0.85rem, 2vh, 1.05rem);
+    flex-shrink: 0;
   }
 
   .polaroid-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .polaroid {
     background: #fff;
-    padding: 10px 10px 22px;
+    padding: clamp(6px, 1vh, 10px) clamp(6px, 1vh, 10px) clamp(12px, 2vh, 20px);
     border: 1px solid var(--borde-lila);
     border-radius: 6px;
     transform: rotate(-2deg);
     box-shadow: 0 8px 18px rgba(74, 63, 82, 0.1);
+    font-size: clamp(0.75rem, 1.7vh, 0.88rem);
   }
 
   .polaroid-art {
-    width: 150px;
-    height: 92px;
+    width: clamp(120px, 34vw, 155px);
+    height: clamp(56px, 12vh, 92px);
     background: var(--lila-suave);
     display: grid;
     place-items: center;
     color: var(--morado-oscuro);
-    font-size: 1.1rem;
-    margin-bottom: 6px;
+    font-size: 1rem;
+    margin-bottom: 4px;
   }
 
   .stamp {
     border: 1.5px dashed var(--morado-titulo);
     color: var(--morado-oscuro);
-    padding: 6px 10px;
+    padding: 4px 8px;
     border-radius: 8px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     transform: rotate(7deg);
   }
 
   .sticky-list {
+    width: 100%;
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 7px;
+    gap: clamp(4px, 0.9vh, 7px);
     text-align: left;
   }
 
   .sticky-list li {
     background: #fff;
     border-left: 3px solid var(--morado-titulo);
-    padding: 8px 12px;
+    padding: clamp(5px, 1vh, 8px) 11px;
     border-radius: 8px;
-    font-size: 0.9rem;
+    font-size: clamp(0.78rem, 1.85vh, 0.9rem);
+    line-height: 1.25;
   }
 
   .year-hero {
     font-family: var(--font-display);
-    font-size: clamp(3.2rem, 12vw, 4.8rem);
+    font-size: clamp(2.3rem, 8.5vh, 4.6rem);
     font-weight: 600;
     color: var(--morado-titulo);
     line-height: 0.95;
+    flex-shrink: 0;
   }
 
   .reply-form {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
+    gap: clamp(6px, 1.1vh, 10px);
+    flex-shrink: 0;
   }
 
   .choice-row {
@@ -408,8 +447,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     border: 1.5px solid var(--borde-lila);
     background: #fff;
     color: var(--tinta-oscura);
-    padding: 10px 12px;
-    font-size: 0.86rem;
+    padding: clamp(7px, 1.2vh, 10px) 8px;
+    font-size: clamp(0.76rem, 1.75vh, 0.88rem);
+    line-height: 1.15;
   }
 
   .choice-btn.selected {
@@ -421,39 +461,44 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   textarea {
     width: 100%;
-    resize: vertical;
+    min-height: clamp(36px, 5.5vh, 56px);
+    max-height: 76px;
+    resize: none;
     border-radius: 12px;
     border: 1px solid var(--borde-lila);
     background: #fff;
-    padding: 10px 12px;
+    padding: 8px 11px;
     font-family: var(--font-body);
+    font-size: clamp(0.8rem, 1.85vh, 0.92rem);
     color: var(--tinta-oscura);
   }
 
   .status-msg {
-    min-height: 1.2em;
-    font-size: 0.84rem;
+    min-height: 1.1em;
+    font-size: clamp(0.74rem, 1.65vh, 0.84rem);
     color: var(--morado-oscuro);
   }
 
   .closing-envelope {
-    font-size: 2.2rem;
+    font-size: clamp(1.5rem, 4.5vh, 2.2rem);
     color: var(--morado-titulo);
+    line-height: 1;
   }
 
   .signature {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 1.35rem;
+    font-size: clamp(1.05rem, 2.6vh, 1.35rem);
     color: var(--morado-oscuro);
   }
 
   .book-nav {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 6px;
+    padding-top: clamp(5px, 1vh, 8px);
     border-top: 1px solid var(--borde-lila);
   }
 
@@ -461,16 +506,17 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     background: #fff;
     border: 1px solid var(--borde-lila);
     color: var(--morado-oscuro);
-    padding: 7px 14px;
-    font-size: 0.84rem;
+    padding: clamp(5px, 0.9vh, 8px) 13px;
+    font-size: clamp(0.76rem, 1.8vh, 0.86rem);
+    white-space: nowrap;
   }
 
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
 
   .dots { display: flex; gap: 5px; }
   .dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--borde-lila);
   }
@@ -485,8 +531,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
     .book-frame {
       max-width: 100%;
+      max-height: 100dvh;
       width: 100%;
-      min-height: 100dvh;
+      height: 100dvh;
       padding: 0;
       border-radius: 0;
       box-shadow: none;
@@ -494,15 +541,13 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     }
 
     .book-sheet {
-      min-height: 100dvh;
-      height: 100dvh;
       border: none;
       border-radius: 0;
       padding:
-        max(14px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(14px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+        max(10px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
     }
   }
 </style>
@@ -645,4 +690,5 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
