@@ -18,7 +18,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <section class="book-page page-1 active" data-page="0">
           <div class="cover-center">
             <img src="/images/titulo.webp" alt="La Princesa Nelli" class="cover-title-img" />
-            <p class="dedication">Para Nelli, con cariño.</p>
+            <img src="/images/mono-lila.png" alt="Moño lila" class="cover-bow-img" />
             <button type="button" class="primary-btn" id="openBookBtn"><img src="/images/toca.png" alt="Toca siguiente para ver más" class="next-img" /></button>
           </div>
         </section>
@@ -517,24 +517,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     background: transparent !important;
   }
 
-  .page[data-page="1"]::before,
-  .page[data-page="1"]::after,
-  .page[data-page="1"] > *::before,
-  .page[data-page="1"] > *::after,
-  .cover::before,
-  .cover::after,
-  .envelope-curve,
-  .flap-curve,
-  [class*="curve"],
-  [class*="flap"] {
-    display: none !important;
-    content: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    background: none !important;
-    clip-path: none !important;
-    opacity: 0 !important;
-  }
+  
 
   .page[data-page="1"],
   .page-card[data-page="1"],
@@ -703,6 +686,60 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   [data-year] {
     display: none !important;
     visibility: hidden !important;
+  }
+
+  /* --- Portada tipo referencia: pestaña curva sin sombra + moño + botón abajo --- */
+  .cover-center {
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    padding-bottom: clamp(14px, 3vh, 26px) !important;
+  }
+
+  .cover-center::before {
+    content: "";
+    position: absolute;
+    top: -165px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 145%;
+    height: 330px;
+    border-radius: 0 0 50% 50%;
+    background: #f5effd;
+    box-shadow: none !important;
+    filter: none !important;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .cover-title-img {
+    margin-top: clamp(28px, 6vh, 52px) !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-bow-img {
+    width: clamp(86px, 24vw, 118px);
+    height: auto;
+    object-fit: contain;
+    margin-top: clamp(10px, 2vh, 18px);
+    box-shadow: none !important;
+    filter: none !important;
+    pointer-events: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-center #openBookBtn {
+    margin-top: auto !important;
+    padding-bottom: clamp(6px, 1.5vh, 14px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .dedication,
+  .cover-dedication,
+  .wax-seal {
+    display: none !important;
   }
 </style>
 
@@ -882,6 +919,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
