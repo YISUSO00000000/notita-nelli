@@ -785,10 +785,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   
 
-  .cover-center::after {
-    display: none !important;
-    content: none !important;
-  }
+  
 
   .cover-title-img {
     position: relative !important;
@@ -825,23 +822,86 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     display: none !important;
   }
 
-  /* --- Solo la línea curva de la pestaña del sobre (sin relleno ni sombra) --- */
+    
+
+  /* --- Portada: pestaña limpia + moño clavado en el vértice de la curva --- */
+  .cover-center {
+    --flap-top: -215px;
+    --flap-height: 430px;
+    --bow-size: clamp(86px, 23vw, 114px);
+    background: #FFFFFF !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 0 18px clamp(18px, 3vh, 28px) !important;
+    z-index: 1 !important;
+  }
+
+  /* Trazo curvo del sobre (solo línea, sin relleno ni sombra) */
   .cover-center::before {
     content: "" !important;
     position: absolute !important;
-    top: -195px !important;
+    top: var(--flap-top) !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    width: 148% !important;
-    height: 410px !important;
-    border-radius: 0 0 52% 52% !important;
+    width: 152% !important;
+    height: var(--flap-height) !important;
+    border-radius: 0 0 50% 50% !important;
     background: transparent !important;
     border: 1.5px solid transparent !important;
-    border-bottom-color: #EAE0F8 !important;
+    border-bottom-color: #DFD1F4 !important;
     box-shadow: none !important;
     filter: none !important;
-    z-index: 0 !important;
+    z-index: 1 !important;
     pointer-events: none !important;
+  }
+
+  .cover-center::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .cover-title-img {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: clamp(22px, 4vh, 40px) !important;
+    width: min(86%, 320px) !important;
+    height: auto !important;
+    max-height: clamp(125px, 24vh, 205px) !important;
+    object-fit: contain !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  /* Moño exactamente sobre el centro de la curva inferior */
+  .cover-bow-img {
+    position: absolute !important;
+    top: calc(var(--flap-top) + var(--flap-height) - (var(--bow-size) * 0.46)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: var(--bow-size) !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .cover-center #openBookBtn {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: auto !important;
+  }
+
+  .dedication,
+  .cover-dedication,
+  .wax-seal {
+    display: none !important;
   }
 </style>
 
@@ -1021,6 +1081,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
