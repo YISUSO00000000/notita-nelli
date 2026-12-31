@@ -526,10 +526,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cover::after,
   .page-cover::before,
   .page-cover::after {
-    display: none !important;
-    content: none !important;
-    border: none !important;
-    background: none !important;
+    display: block;
+    content: "";
   }
 </style>
 
@@ -671,6 +669,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
