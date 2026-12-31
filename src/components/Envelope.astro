@@ -709,7 +709,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain;
     margin-top: clamp(10px, 2vh, 18px);
     box-shadow: none !important;
-    filter: none !important;
+    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
     pointer-events: none;
     position: relative;
     z-index: 2;
@@ -760,7 +760,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain !important;
     margin: clamp(14px, 3vh, 28px) auto !important;
     display: block !important;
-    filter: none !important;
+    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
   }
 
   /* Ocultar definitivamente textos no deseados */
@@ -807,7 +807,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain !important;
     margin: clamp(10px, 2vh, 20px) auto !important;
     display: block !important;
-    filter: none !important;
+    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
     box-shadow: none !important;
   }
 
@@ -826,9 +826,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   /* --- Portada: pestaña limpia + moño clavado en el vértice de la curva --- */
   .cover-center {
-    --flap-top: -215px;
+    --flap-top: -155px;
     --flap-height: 430px;
-    --bow-size: clamp(120px, 32vw, 160px);
+    --bow-size: clamp(145px, 38vw, 195px);
     background: #FFFFFF !important;
     position: relative !important;
     overflow: hidden !important;
@@ -888,7 +888,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     margin: 0 !important;
     z-index: 3 !important;
     pointer-events: none !important;
-    filter: none !important;
+    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
     box-shadow: none !important;
   }
 
@@ -1081,6 +1081,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
