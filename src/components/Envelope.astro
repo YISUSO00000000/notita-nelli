@@ -13,8 +13,11 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           <button type="button" class="pill-btn ghost" id="homeBtn" title="Volver al inicio">Portada</button>
         </div>
       </div>
-
-      
+      <div class="pages-viewport">
+        <!-- 01. Portada -->
+        <section class="book-page page-1 active" data-page="0">
+          <div class="cover-center">
+            <img src="/images/titulo.webp" alt="La Princesa Nelli" class="cover-title-img" />
             <p class="dedication">Para Nelli, con cariño.</p>
             <button type="button" class="primary-btn" id="openBookBtn"><img src="/images/toca.png" alt="Toca siguiente para ver más" class="next-img" /></button>
           </div>
@@ -867,3 +870,4 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
