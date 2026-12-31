@@ -22,7 +22,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
             <img src="/images/un pequeño.webp" alt="Un pequeño lugar para ti" class="cover-title-img" />
             <p class="subtitle">Una pequeña historia para comenzar un nuevo año.</p>
             <p class="dedication">Para Nelli, con cariño.</p>
-            <button type="button" class="primary-btn" id="openBookBtn">Abrir mi pequeño libro</button>
+            <button type="button" class="primary-btn" id="openBookBtn"><img src="/images/toca.webp" alt="Toca siguiente para ver más" class="next-img" /></button>
           </div>
         </section>
 
@@ -501,6 +501,21 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
       padding: 12px 14px;
     }
   }
+
+  .next-img {
+    width: min(74vw, 240px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    pointer-events: none;
+  }
+
+  .primary-btn:has(.next-img) {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 10px;
+  }
 </style>
 
 <script>
@@ -641,6 +656,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
