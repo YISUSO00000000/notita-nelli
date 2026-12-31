@@ -293,19 +293,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     overflow: hidden;
   }
 
-  .cover-center::before {
-    content: "";
-    position: absolute;
-    top: -10%;
-    left: -18%;
-    width: 136%;
-    height: 60%;
-    background: #fcfaff;
-    border-bottom: 1.5px solid rgba(126, 87, 181, 0.16);
-    border-radius: 0 0 50% 50%;
-    box-shadow: none;
-    z-index: 0;
-  }
+  
 
   .cover-center > * {
     position: relative;
@@ -518,20 +506,37 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     padding: 4px 10px;
   }
 
-  .cover-flap,
-  .cover-flap-line,
-  .envelope-flap,
-  .envelope-flap-curve,
+  
+
+  .cover-title-img {
+    background: transparent !important;
+    mix-blend-mode: multiply;
+  }
+
+  .page[data-page="1"]::before,
+  .page[data-page="1"]::after,
+  .page[data-page="1"] > *::before,
+  .page[data-page="1"] > *::after,
   .cover::before,
   .cover::after,
-  .page-cover::before,
-  .page-cover::after,
+  .envelope-curve,
+  .flap-curve,
+  [class*="curve"],
   [class*="flap"] {
     display: none !important;
     content: none !important;
     border: none !important;
+    box-shadow: none !important;
     background: none !important;
     clip-path: none !important;
+    opacity: 0 !important;
+  }
+
+  .page[data-page="1"],
+  .page-card[data-page="1"],
+  .cover {
+    border-radius: 0 !important;
+    overflow: hidden;
   }
 
   .cover-title-img {
@@ -678,6 +683,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
