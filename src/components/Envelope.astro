@@ -132,13 +132,12 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600&display=swap');
 
   :root {
-    --stripe-a: #8c63c4;
-    --stripe-b: #f6effc;
+    --fondo-blanco: #ffffff;
     --papel-crema: #fbf7f1;
     --morado-fuerte: #7e57b5;
     --morado-oscuro: #5f3d93;
     --tinta-oscura: #3c2f47;
-    --borde-sobre: rgba(126, 87, 181, 0.35);
+    --borde-simple: #7e57b5;
     --font-display: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
   }
@@ -150,7 +149,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--stripe-a);
+    background: var(--fondo-blanco);
     color: var(--tinta-oscura);
     font-family: var(--font-body);
     -webkit-text-size-adjust: 100%;
@@ -167,15 +166,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(8px, 2vh, 22px);
-    background-color: var(--stripe-b);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--stripe-a) 0px,
-      var(--stripe-a) 18px,
-      var(--stripe-b) 18px,
-      var(--stripe-b) 36px
-    );
+    padding: clamp(10px, 2vh, 22px);
+    background: var(--fondo-blanco);
   }
 
   .book-frame {
@@ -183,33 +175,26 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     height: 100%;
     max-width: 520px;
     max-height: 840px;
-    background: var(--papel-crema);
-    padding: 6px;
-    border-radius: 26px;
-    border: 2px solid var(--morado-fuerte);
-    box-shadow: 0 22px 55px rgba(42, 24, 68, 0.32);
+    background: var(--fondo-blanco);
+    border: 2px solid var(--borde-simple);
+    border-radius: 24px;
     display: flex;
     overflow: hidden;
   }
 
   .book-sheet {
-    position: relative;
     width: 100%;
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    background: var(--papel-crema);
-    border-radius: 20px;
-    border: 1.5px solid var(--borde-sobre);
+    background: var(--fondo-blanco);
     padding: clamp(12px, 2vh, 20px) clamp(14px, 3vw, 24px);
     display: flex;
     flex-direction: column;
-    gap: clamp(6px, 1.2vh, 12px);
+    gap: clamp(8px, 1.4vh, 14px);
   }
 
   .top-bar {
-    position: relative;
-    z-index: 3;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -228,12 +213,12 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .top-actions { display: flex; gap: 6px; }
 
   .pill-btn {
-    border: 1.5px solid var(--morado-fuerte);
-    background: #fff;
+    border: 1.5px solid var(--borde-simple);
+    background: var(--fondo-blanco);
     color: var(--morado-oscuro);
     border-radius: 999px;
     padding: 5px 12px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -246,7 +231,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   .pages-viewport {
     position: relative;
-    z-index: 2;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -259,14 +243,14 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     min-height: 0;
     overflow: hidden;
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: clamp(6px, 1.3vh, 12px);
+    gap: clamp(8px, 1.5vh, 14px);
     padding: 4px;
     text-align: center;
   }
@@ -277,103 +261,73 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     pointer-events: auto;
   }
 
-  /* Portada tipo sobre con solapa curva y sello de lacre */
   .cover-center {
-    position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 18px;
-    border: 1.5px solid var(--borde-sobre);
-    background: var(--papel-crema);
-    overflow: hidden;
+    background: var(--fondo-blanco);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: clamp(16px, 3vh, 28px) 14px clamp(14px, 2.6vh, 24px);
+    justify-content: center;
+    gap: clamp(12px, 2.4vh, 22px);
+    padding: 12px;
   }
 
-  .cover-center::before {
-    content: "";
-    position: absolute;
-    top: -58%;
-    left: -22%;
-    width: 144%;
-    height: 102%;
-    background: #f2e8fa;
-    border-bottom: 2px solid var(--borde-sobre);
-    border-radius: 0 0 50% 50%;
-    z-index: 0;
+  .cover-center::before,
+  .cover-center::after {
+    content: none;
   }
-
-  .cover-center > * { position: relative; z-index: 1; }
 
   .kicker {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 600;
     color: var(--morado-oscuro);
-    font-size: clamp(0.92rem, 2.1vh, 1.12rem);
+    font-size: clamp(0.95rem, 2.2vh, 1.15rem);
   }
 
   .cover-title-img {
     width: min(84%, 330px);
-    max-height: clamp(110px, 22vh, 195px);
+    max-height: clamp(120px, 24vh, 210px);
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 6px 0 rgba(126, 87, 181, 0.18));
-  }
-
-  .wax-seal {
-    width: clamp(64px, 11vh, 84px);
-    height: clamp(64px, 11vh, 84px);
-    border-radius: 50%;
-    background: var(--morado-fuerte);
-    border: 3px solid #d5c1f2;
-    outline: 2px solid var(--morado-oscuro);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 600;
-    line-height: 1.05;
-    box-shadow: 0 10px 20px rgba(60, 47, 71, 0.25);
   }
 
   .dedication {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(1rem, 2.3vh, 1.2rem);
+    font-size: clamp(1rem, 2.3vh, 1.22rem);
     color: var(--tinta-oscura);
   }
 
-  /* Tarjeta tipo carta rayada */
   .paper-note, .letter-card {
     width: 100%;
-    background:
-      repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 27px,
-        rgba(126, 87, 181, 0.22) 27px,
-        rgba(126, 87, 181, 0.22) 28.5px
-      ),
-      #fff;
-    border: 1.5px solid var(--borde-sobre);
+    background: var(--papel-crema);
+    border: 1.5px solid var(--borde-simple);
     border-radius: 18px;
-    padding: clamp(14px, 2.4vh, 22px) clamp(14px, 3vw, 22px);
+    padding: clamp(14px, 2.5vh, 24px) clamp(14px, 3vw, 22px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(8px, 1.4vh, 12px);
-    box-shadow: 0 8px 0 rgba(126, 87, 181, 0.16);
+    gap: clamp(8px, 1.5vh, 14px);
+    box-shadow: none;
+  }
+
+  .wax-seal {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--morado-fuerte);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
   }
 
   .tag {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -383,16 +337,16 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 3.6vh, 2.2rem);
+    font-size: clamp(1.5rem, 3.8vh, 2.3rem);
     color: var(--morado-fuerte);
     font-weight: 600;
-    line-height: 1.05;
+    line-height: 1.08;
   }
 
   p {
     margin: 0;
-    line-height: 28px;
-    font-size: clamp(0.86rem, 2vh, 1.02rem);
+    line-height: clamp(1.45, 2.1vh, 1.75);
+    font-size: clamp(0.88rem, 2.1vh, 1.04rem);
     color: var(--tinta-oscura);
     max-width: 44ch;
   }
@@ -402,17 +356,17 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     border-radius: 999px;
     cursor: pointer;
     font-family: var(--font-body);
-    transition: transform 0.18s ease, background 0.18s ease;
+    transition: transform 0.16s ease, background 0.16s ease;
   }
 
   .primary-btn {
     background: var(--morado-fuerte);
     color: #fff;
     border: 1.5px solid var(--morado-oscuro);
-    padding: clamp(9px, 1.5vh, 12px) clamp(22px, 4vw, 28px);
-    font-size: clamp(0.84rem, 1.9vh, 0.96rem);
+    padding: clamp(10px, 1.6vh, 13px) clamp(24px, 4.5vw, 32px);
+    font-size: clamp(0.88rem, 2vh, 1rem);
     font-weight: 600;
-    box-shadow: 0 5px 0 var(--morado-oscuro);
+    box-shadow: 0 4px 0 var(--morado-oscuro);
   }
 
   .primary-btn.full { width: 100%; }
@@ -425,8 +379,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .choice-btn {
-    border: 1.5px solid var(--morado-fuerte);
-    background: #fff;
+    border: 1.5px solid var(--borde-simple);
+    background: var(--fondo-blanco);
     color: var(--morado-oscuro);
     padding: 8px 10px;
     font-size: 0.8rem;
@@ -444,8 +398,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     max-height: 72px;
     resize: none;
     border-radius: 12px;
-    border: 1.5px solid var(--borde-sobre);
-    background: #fff;
+    border: 1.5px solid var(--borde-simple);
+    background: var(--fondo-blanco);
     padding: 8px 11px;
     font-family: var(--font-body);
     font-size: 0.86rem;
@@ -453,8 +407,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .book-nav {
-    position: relative;
-    z-index: 3;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -464,8 +416,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .nav-btn {
-    background: #fff;
-    border: 1.5px solid var(--morado-fuerte);
+    background: var(--fondo-blanco);
+    border: 1.5px solid var(--borde-simple);
     color: var(--morado-oscuro);
     padding: 7px 14px;
     font-size: 0.8rem;
@@ -479,7 +431,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: rgba(126, 87, 181, 0.3);
+    background: rgba(126, 87, 181, 0.25);
   }
   .dot.active {
     width: 18px;
@@ -489,19 +441,23 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   @media (max-width: 640px) {
     .book-app {
-      padding: max(8px, env(safe-area-inset-top)) 8px calc(max(12px, env(safe-area-inset-bottom)) + 10px) 8px;
+      padding: 0;
+      background: var(--fondo-blanco);
     }
 
     .book-frame {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 22px;
-      padding: 4px;
+      border: none;
+      border-radius: 0;
     }
 
     .book-sheet {
-      border-radius: 18px;
-      padding: 10px 12px;
+      padding:
+        calc(max(12px, env(safe-area-inset-top)) + 6px)
+        max(16px, env(safe-area-inset-right))
+        calc(max(14px, env(safe-area-inset-bottom)) + 16px)
+        max(16px, env(safe-area-inset-left));
     }
   }
 </style>
@@ -644,6 +600,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
