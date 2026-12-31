@@ -728,8 +728,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     display: none !important;
   }
 
-  /* --- Portada limpia, fondo 100% blanco puro sin solapa lila --- */
-  .cover-center {
+    .cover-center {
     background: #FFFFFF !important;
     display: flex !important;
     flex-direction: column !important;
@@ -743,12 +742,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     z-index: 1 !important;
   }
 
-  .cover-center::before,
-  .cover-center::after {
-    display: none !important;
-    content: none !important;
-    background: none !important;
-  }
+  
 
   .cover-title-img {
     margin-top: clamp(16px, 3vh, 32px) !important;
@@ -770,6 +764,76 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   /* Ocultar definitivamente textos no deseados */
+  .dedication,
+  .cover-dedication,
+  .wax-seal {
+    display: none !important;
+  }
+
+  /* --- Pestaña curva del sobre sin sombra + moño centrados --- */
+  .cover-center {
+    background: #FFFFFF !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: clamp(24px, 5vh, 46px) 18px clamp(18px, 3vh, 28px) !important;
+    z-index: 1 !important;
+  }
+
+  .cover-center::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -195px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 148% !important;
+    height: 410px !important;
+    border-radius: 0 0 52% 52% !important;
+    background: #F7F2FD !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border: none !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .cover-center::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .cover-title-img {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: clamp(24px, 4.5vh, 44px) !important;
+    width: min(86%, 320px) !important;
+    height: auto !important;
+    max-height: clamp(130px, 26vh, 220px) !important;
+    object-fit: contain !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .cover-bow-img {
+    position: relative !important;
+    z-index: 2 !important;
+    width: clamp(82px, 22vw, 112px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: clamp(10px, 2vh, 20px) auto !important;
+    display: block !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .cover-center #openBookBtn {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
   .dedication,
   .cover-dedication,
   .wax-seal {
@@ -953,6 +1017,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
