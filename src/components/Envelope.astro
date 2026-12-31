@@ -310,7 +310,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     max-height: clamp(130px, 26vh, 220px);
     height: auto;
     object-fit: contain;
-    filter: none;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    background: transparent !important;
   }
 
   .wax-seal {
@@ -506,8 +508,13 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   
 
   .cover-title-img {
+    width: min(86%, 320px);
+    max-height: clamp(130px, 26vh, 220px);
+    height: auto;
+    object-fit: contain;
+    filter: none !important;
+    mix-blend-mode: normal !important;
     background: transparent !important;
-    mix-blend-mode: multiply;
   }
 
   .page[data-page="1"]::before,
@@ -537,8 +544,13 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   }
 
   .cover-title-img {
+    width: min(86%, 320px);
+    max-height: clamp(130px, 26vh, 220px);
+    height: auto;
+    object-fit: contain;
+    filter: none !important;
+    mix-blend-mode: normal !important;
     background: transparent !important;
-    mix-blend-mode: multiply;
   }
 
     /* --- Rediseño limpio y elegante de botones de navegación --- */
@@ -672,7 +684,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cover-dedication,
   .dedication,
   .cover-note {
-    color: #8B5CD6 !important;
+    color: #111111 !important;
     font-weight: 600 !important;
     margin-top: 12px !important;
   }
@@ -870,4 +882,5 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
