@@ -1,22 +1,25 @@
-﻿* {
-  box-sizing: border-box;
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+  --lila-suave: #EAE1F5;
+  --papel-crema: #F8F1E7;
+  --morado-titulo: #9B72CF;
+  --morado-oscuro: #7E57B5;
+  --tinta-oscura: #4A3F52;
+  --borde-lila: rgba(155, 114, 207, 0.42);
 }
 
-html {
-  min-width: 320px;
-  background: #101b32;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  color: #f9f2e9;
-  font-family: Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 45%, #243b5b 0%, #15243d 48%, #0b1426 100%);
-  overflow-x: hidden;
-}
-
-button {
-  font: inherit;
+  background-color: var(--lila-suave);
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.55), transparent 52%),
+    radial-gradient(circle at 85% 85%, rgba(155, 114, 207, 0.18), transparent 52%);
+  color: var(--tinta-oscura);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
 }
