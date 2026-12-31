@@ -638,6 +638,15 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     cursor: default;
     opacity: 1;
   }
+
+  .page-counter,
+  .page-number,
+  .book-counter,
+  .progress-text,
+  [data-page-counter],
+  [class*="counter"] {
+    display: none !important;
+  }
 </style>
 
 <script>
@@ -778,6 +787,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
