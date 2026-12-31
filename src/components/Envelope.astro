@@ -647,6 +647,38 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   [class*="counter"] {
     display: none !important;
   }
+
+  /* --- Una sola tipografía más grande y legible en portada --- */
+  .page[data-page="1"] p,
+  .cover p,
+  .cover-subtitle,
+  .cover-dedication,
+  .cover-note,
+  .subtitle,
+  .dedication {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-size: clamp(1.18rem, 4.4vw, 1.4rem) !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    max-width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cover-subtitle,
+  .subtitle {
+    color: #3D354D !important;
+    font-weight: 500 !important;
+  }
+
+  .cover-dedication,
+  .dedication,
+  .cover-note {
+    color: #8B5CD6 !important;
+    font-weight: 600 !important;
+    margin-top: 12px !important;
+  }
 </style>
 
 <script>
@@ -787,6 +819,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
