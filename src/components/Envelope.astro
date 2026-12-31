@@ -7,20 +7,14 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   <div class="book-frame">
     <div class="book-sheet" id="bookSheet">
       <div class="top-bar">
-        <span class="page-indicator" id="pageIndicator">1 / 8</span>
+        
         <div class="top-actions">
           <button type="button" class="pill-btn" id="musicBtn" aria-pressed="false">♪ Piano</button>
           <button type="button" class="pill-btn ghost" id="homeBtn" title="Volver al inicio">Portada</button>
         </div>
       </div>
 
-      <div class="pages-viewport" id="pagesViewport">
-        <!-- 01. Portada -->
-        <section class="book-page page-1 active" data-page="0">
-          <div class="cover-center">
-            <span class="kicker">2026 2027</span>
-            <img src="/images/un pequeño.webp" alt="Un pequeño lugar para ti" class="cover-title-img" />
-            <p class="subtitle">Una pequeña historia para comenzar un nuevo año.</p>
+      
             <p class="dedication">Para Nelli, con cariño.</p>
             <button type="button" class="primary-btn" id="openBookBtn"><img src="/images/toca.png" alt="Toca siguiente para ver más" class="next-img" /></button>
           </div>
@@ -679,6 +673,22 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     font-weight: 600 !important;
     margin-top: 12px !important;
   }
+
+  /* --- Ocultar contador 1/8 y texto 2026 2027 --- */
+  .topbar > :first-child,
+  .book-header > :first-child,
+  .header > :first-child,
+  .page-counter,
+  .page-number,
+  .page-indicator,
+  .cover-year,
+  .year-label,
+  .edition-year,
+  [data-page-label],
+  [data-year] {
+    display: none !important;
+    visibility: hidden !important;
+  }
 </style>
 
 <script>
@@ -819,6 +829,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   render();
 </script>
+
 
 
 
