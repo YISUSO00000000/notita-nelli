@@ -38,7 +38,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           <img src="/images/bonito.png" alt="Qué bonito coincidir" class="bonito-img" />
           <div class="polaroid-wrap">
             <div class="polaroid">
-              <div class="polaroid-art">✦ &nbsp; ❀ &nbsp; ✦</div>
               <span>Pequeños comienzos</span>
             </div>
             <span class="stamp">2026</span>
@@ -49,7 +48,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 04. Pequeños detalles -->
         <section class="book-page page-4" data-page="3">
-          <h2>Pequeños detalles</h2>
+          <img src="/images/detalles.png" alt="Detalles" class="detalles-img" />
           <p class="lead">Hay pequeñas cosas que hacen bonitas las conversaciones:</p>
           <ul class="sticky-list">
             <li>Una ocurrencia inesperada.</li>
@@ -1132,6 +1131,57 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     padding-top: 8px !important;
   }
   .page-3 .bonito-img {
+    display: block !important;
+    margin: 2px auto 6px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style id="fix-hide-ornaments">
+  .page-divider,
+  .note-divider,
+  .paper-note .divider,
+  .paper-note .ornament,
+  .paper-note .flourish,
+  .book-page .divider,
+  .paper-note::after,
+  .paper-note::before,
+  .book-page::after,
+  .book-page::before {
+    display: none !important;
+    content: none !important;
+  }
+</style>
+
+<style id="fix-all-pages-text">
+  .paper-note p,
+  .book-page p,
+  [data-page] p {
+    font-size: clamp(1.08rem, 4.4vw, 1.24rem) !important;
+    line-height: 1.46 !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+</style>
+
+<style id="fix-hide-header-glyphs">
+  .page-header::before,
+  .page-header::after,
+  .chapter-header::before,
+  .chapter-header::after,
+  [data-page] h1::before,
+  [data-page] h2::before,
+  [data-page] h3::before {
+    content: none !important;
+    display: none !important;
+  }
+</style>
+
+
+<style id="fix-detalles-img">
+  .detalles-img {
     display: block !important;
     margin: 2px auto 6px !important;
     width: min(94%, 340px) !important;
