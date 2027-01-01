@@ -100,7 +100,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 08. Hasta la próxima -->
         <section class="book-page page-8" data-page="7">
           <div class="closing-envelope">✉</div>
-          <h2>Hasta la próxima</h2>
+          <img src="/images/quiero.png" alt="Hasta la próxima" class="quiero-img" />
           <p>Y bueno... hasta aquí llega este pequeño detallito. Espero que te haya gustado y que te haya sacado aunque sea una sonrisita.</p>
           <p>Gracias por leerlo y por compartir un poquito de tu tiempo conmigo. ¡Que tengas un hermoso 2027! 💗</p>
           <p class="signature">Con cariño, Yisus.</p>
@@ -1221,6 +1221,16 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 <style is:global id="fix-gustar-img">
   .gustar-img {
+    display: block !important;
+    margin: 6px auto 12px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-quiero-img">
+  .quiero-img {
     display: block !important;
     margin: 6px auto 12px !important;
     width: min(94%, 340px) !important;
