@@ -903,6 +903,15 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .wax-seal {
     display: none !important;
   }
+
+  .saludo-img {
+    display: block !important;
+    margin: clamp(14px, 3vh, 28px) auto !important;
+    width: min(88%, 320px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+    filter: none !important;
+  }
 </style>
 
 <script>
@@ -1081,6 +1090,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     });
   });
 </script>
+
 
 
 
