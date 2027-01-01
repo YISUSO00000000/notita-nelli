@@ -26,7 +26,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 02. Una pequeña introducción -->
         <section class="book-page page-2" data-page="1">
           <div class="paper-note">
-            <span class="tag">02 · Introducción</span>
             <img src="/images/saludo.png" alt="Hola Nelli" class="saludo-img" />
             <p>Quería hacer algo diferente para despedir este añito y comenzar el siguiente. Así que se me ocurrió preparar estas pequeñas páginas para ti.</p>
             <p>No es nada extraordinario, simplemente un detallito que hice con mucho cariño y que espero que disfrutes.</p>
@@ -36,8 +35,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 03. Qué bonito coincidir -->
         <section class="book-page page-3" data-page="2">
-          <span class="tag">03 · Recuerdos</span>
-          <h2>Qué bonito coincidir</h2>
+          <img src="/images/bonito.png" alt="Qué bonito coincidir" class="bonito-img" />
           <div class="polaroid-wrap">
             <div class="polaroid">
               <div class="polaroid-art">✦ &nbsp; ❀ &nbsp; ✦</div>
@@ -51,7 +49,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 04. Pequeños detalles -->
         <section class="book-page page-4" data-page="3">
-          <span class="tag">04 · Detalles</span>
           <h2>Pequeños detalles</h2>
           <p class="lead">Hay pequeñas cosas que hacen bonitas las conversaciones:</p>
           <ul class="sticky-list">
@@ -67,7 +64,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 05. Un detallito para ti -->
         <section class="book-page page-5" data-page="4">
           <div class="letter-card">
-            <span class="tag">05 · Para ti</span>
             <h2>Un detallito para ti</h2>
             <p>Espero que nunca te falten motivos para sonreír.</p>
             <p>Que sigas haciendo las cosas que te gustan, que disfrutes cada pequeño logro y que nunca dejes de perseguir aquello que te hace ilusión.</p>
@@ -77,7 +73,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 06. Hola, 2027 -->
         <section class="book-page page-6" data-page="5">
-          <span class="tag">06 · Nuevo comienzo</span>
           <div class="year-hero">2027</div>
           <h2>¡Un nuevo año está por comenzar!</h2>
           <p>Ojalá este 2027 venga cargado de experiencias bonitas, nuevos aprendizajes, metas cumplidas y muchísimas razones para estar feliz.</p>
@@ -86,7 +81,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 07. Una pregunta especial -->
         <section class="book-page page-7" data-page="6">
-          <span class="tag">07 · Pregunta</span>
           <p class="intro-q">Y antes de terminar, quería preguntarte algo...</p>
           <h2 class="main-q">¿Te gustaría formar parte de mi 2027? 💗</h2>
           <p class="sub-q">Me gustaría que siguiéramos compartiendo conversaciones, risas y pequeños momentos. ¿Qué dices?</p>
@@ -108,7 +102,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 08. Hasta la próxima -->
         <section class="book-page page-8" data-page="7">
           <div class="closing-envelope">✉</div>
-          <span class="tag">08 · Cierre</span>
           <h2>Hasta la próxima</h2>
           <p>Y bueno... hasta aquí llega este pequeño detallito. Espero que te haya gustado y que te haya sacado aunque sea una sonrisita.</p>
           <p>Gracias por leerlo y por compartir un poquito de tu tiempo conmigo. ¡Que tengas un hermoso 2027! 💗</p>
@@ -1104,3 +1097,45 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 
 
+
+<style id="fix-page2-clean">
+  .tag,
+  .paper-note .tag,
+  .book-page .tag {
+    display: none !important;
+  }
+  .paper-note {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-top: 8px !important;
+  }
+  .page-2 .saludo-img {
+    display: block !important;
+    margin: 2px auto 4px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+  }
+  .paper-note p {
+    font-size: clamp(1.08rem, 4.4vw, 1.24rem) !important;
+    line-height: 1.48 !important;
+    margin-top: 4px !important;
+  }
+</style>
+
+
+<style id="fix-page3-bonito">
+  .page-3 .paper-note {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-top: 8px !important;
+  }
+  .page-3 .bonito-img {
+    display: block !important;
+    margin: 2px auto 6px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
