@@ -2,7 +2,7 @@
   if (!container || container.dataset.populated) return;
   container.dataset.populated = "true";
 
-  const glyphs = ["✦", "✧", "♡", "·"];
+  const glyphs = ["♡", "·"];
 
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
@@ -83,7 +83,7 @@ function initEnvelope() {
     experience.classList.remove("finished", "leaving", "opening");
 
     if (hint) {
-      hint.innerHTML = "<span>✦</span>TOCA PARA ABRIR<span>✦</span>";
+      hint.innerHTML = "TOCA PARA ABRIR";
     }
   }
 
@@ -101,3 +101,71 @@ function initEnvelope() {
 
 initEnvelope();
 document.addEventListener("astro:page-load", initEnvelope);
+
+
+;(() => {
+  const modal = document.getElementById("confirm-reply-modal");
+  const choiceText = document.getElementById("confirm-reply-choice");
+  const btnCancel = document.getElementById("confirm-reply-cancel");
+  const btnYes = document.getElementById("confirm-reply-yes");
+  if (!modal || !btnCancel || !btnYes) return;
+
+  let pendingValue = null;
+  let pendingBtn = null;
+  let locked = false;
+
+  const optionButtons = Array.from(document.querySelectorAll("button")).filter((b) => {
+    const t = (b.textContent || "").trim();
+    return /sí,\s*me encantaría|no,\s*gracias/i.test(t);
+  });
+
+  const closeModal = () => {
+    modal.hidden = true;
+    pendingValue = null;
+    pendingBtn = null;
+  };
+
+  optionButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      if (locked) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      pendingValue = (btn.textContent || "").trim();
+      pendingBtn = btn;
+      if (choiceText) choiceText.textContent = pendingValue;
+      modal.hidden = false;
+    }, true);
+  });
+
+  btnCancel.addEventListener("click", closeModal);
+
+  btnYes.addEventListener("click", async () => {
+    if (!pendingValue || locked) return;
+    btnYes.disabled = true;
+    btnCancel.disabled = true;
+    try {
+      if (typeof window.guardarRespuestaNelli === "function") {
+        await window.guardarRespuestaNelli(pendingValue);
+      } else if (window.supabaseClient) {
+        await window.supabaseClient
+          .from("respuestas_nelli")
+          .insert([{ respuesta: pendingValue }]);
+      }
+      locked = true;
+      optionButtons.forEach((b) => {
+        b.disabled = true;
+        if (b !== pendingBtn) b.style.opacity = "0.45";
+      });
+      if (choiceText) choiceText.textContent = "Listo, se guardó tu respuesta.";
+      btnCancel.hidden = true;
+      btnYes.textContent = "Cerrado";
+      btnYes.disabled = false;
+      btnYes.onclick = closeModal;
+    } catch (err) {
+      console.error(err);
+      if (choiceText) choiceText.textContent = "No se pudo guardar, intenta de nuevo.";
+      btnYes.disabled = false;
+      btnCancel.disabled = false;
+    }
+  });
+})();

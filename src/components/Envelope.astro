@@ -9,10 +9,12 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
       <div class="top-bar">
         
         <div class="top-actions">
-          <button type="button" class="pill-btn" id="musicBtn" aria-pressed="false">♪ Piano</button>
+<button type="button" class="pill-btn" id="musicBtn" aria-pressed="false">♪ Piano</button>
           <button type="button" class="pill-btn ghost" id="homeBtn" title="Volver al inicio">Portada</button>
-        </div>
-      </div>
+        
+            
+          </div>
+            </div>
       <div class="pages-viewport">
         <!-- 01. Portada -->
         <section class="book-page page-1 active" data-page="0">
@@ -20,8 +22,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
             <img src="/images/titulo.webp" alt="La Princesa Nelli" class="cover-title-img" />
             <img src="/images/mono-lila.png" alt="Moño lila" class="cover-bow-img" />
             <button type="button" class="primary-btn" id="openBookBtn"><img src="/images/toca.png" alt="Toca siguiente para ver más" class="next-img" /></button>
+          
+            
           </div>
-        </section>
+            </section>
 
         <!-- 02. Una pequeña introducción -->
         <section class="book-page page-2" data-page="1">
@@ -82,24 +86,21 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           <p class="intro-q">Y antes de terminar, quería preguntarte algo...</p>
           <img src="/images/gustar.png" alt="¿Te gustaría formar parte de mi 2027?" class="gustar-img" />
           <p class="sub-q">Me gustaría que siguiéramos compartiendo conversaciones, risas y pequeños momentos. ¿Qué dices?</p>
+            <img src="/images/elegir.png" alt="Elige una opción" class="elegir-img elegir-inline" />
 
           <form class="reply-form" id="replyForm">
             <div class="choice-row">
-              <button type="button" class="choice-btn" data-choice="¡Sí, me encantaría! 💗">¡Sí, me encantaría! 💗</button>
-              <button type="button" class="choice-btn" data-choice="¡Claro que sí! ☺️">¡Claro que sí! ☺️</button>
-            </div>
-            <textarea
-              id="extraNote" rows="1"
-              placeholder="Opcional: escríbele algo aquí..."
-            ></textarea>
-            <button type="submit" class="primary-btn full">Guardar respuesta</button>
+              <button type="button" class="choice-btn" data-choice="¡Sí, me encantaría! 💗">Sí, me encantaría!</button>
+              <button type="button" class="choice-btn" data-choice="¡Claro que sí! ☺️">No, gracias</button>
+            
+            
+          </div>
             <p class="status-msg" id="statusMsg" aria-live="polite"></p>
           </form>
         </section>
 
         <!-- 08. Hasta la próxima -->
         <section class="book-page page-8" data-page="7">
-          <div class="closing-envelope">✉</div>
           <img src="/images/quiero.png" alt="Hasta la próxima" class="quiero-img" />
           <p>Y bueno... hasta aquí llega este pequeño detallito. Espero que te haya gustado y que te haya sacado aunque sea una sonrisita.</p>
           <p>Gracias por leerlo y por compartir un poquito de tu tiempo conmigo. ¡Que tengas un hermoso 2027! 💗</p>
@@ -1000,7 +1001,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     e.preventDefault();
     const note = (document.getElementById("extraNote") as HTMLTextAreaElement | null)?.value.trim() || "";
     if (!selectedChoice && !note) {
-      if (statusMsg) statusMsg.textContent = "Elige una opción o escribe un mensajito antes de enviar.";
+
       return;
     }
 
@@ -1238,3 +1239,554 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain !important;
   }
 </style>
+
+<style is:global id="fix-quiero-top">
+  .quiero-img {
+    display: block !important;
+    margin: 2px auto 12px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .quiero-img + .mail-icon,
+  [data-page] .mail-icon,
+  [data-page] .envelope-glyph {
+    display: none !important;
+  }
+</style>
+
+<style is:global id="fix-only-choice-buttons">
+  [data-page] textarea,
+  [data-page] input[type="text"],
+  [data-page] .optional-note {
+    display: none !important;
+  }
+  .choice-buttons,
+  .response-options {
+    display: flex !important;
+    gap: 10px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+</style>
+
+
+<style is:global id="fix-gustar-reply-layout">
+  .gustar-img {
+    display: block !important;
+    margin: 4px auto 10px !important;
+    width: min(86%, 290px) !important;
+    max-height: 170px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .save-reply-wrap {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 12px !important;
+  }
+  .save-reply-btn {
+    background: #8B5CD6 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 12px 28px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    width: min(92%, 340px) !important;
+  }
+</style>
+
+<div id="confirm-reply-modal" class="reply-modal-backdrop" hidden>
+  <div class="reply-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-reply-title">
+    <p id="confirm-reply-title" class="reply-modal-title">¿Estás segura?</p>
+    <p id="confirm-reply-choice" class="reply-modal-choice"></p>
+    <div class="reply-modal-actions">
+      <button type="button" id="confirm-reply-cancel" class="reply-modal-cancel">Cancelar</button>
+      <button type="button" id="confirm-reply-yes" class="reply-modal-yes">Sí</button>
+    </div>
+  </div>
+</div>
+<style is:global id="fix-reply-confirm-modal">
+  .save-reply-wrap,
+  #guardar-respuesta {
+    display: none !important;
+  }
+
+  .reply-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 18, 38, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+  }
+  .reply-modal-backdrop[hidden] {
+    display: none !important;
+  }
+  .reply-modal-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px 22px;
+    width: min(92%, 340px);
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(45, 24, 88, 0.18);
+  }
+  .reply-modal-title {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #8B5CD6;
+  }
+  .reply-modal-choice {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    color: #4A4458;
+  }
+  .reply-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .reply-modal-cancel,
+  .reply-modal-yes {
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #8B5CD6;
+  }
+  .reply-modal-cancel {
+    background: #FFFFFF;
+    color: #8B5CD6;
+  }
+  .reply-modal-yes {
+    background: #8B5CD6;
+    color: #FFFFFF;
+  }
+  .reply-modal-yes:disabled,
+  .reply-modal-cancel:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>
+
+<style is:global id="fix-elegir-img">
+  .choice-prompt {
+    display: none !important;
+  }
+
+  .elegir-img {
+    display: block !important;
+    margin: 8px auto 10px !important;
+    width: min(88%, 300px) !important;
+    max-height: 120px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .choice-buttons,
+  .response-options {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .choice-buttons button,
+  .response-options button,
+  [data-page] button[class*="option"],
+  [data-page] button[class*="choice"] {
+    width: min(94%, 340px) !important;
+    min-height: 52px !important;
+    padding: 13px 22px !important;
+    font-size: clamp(1.06rem, 4.4vw, 1.2rem) !important;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+  }
+</style>
+
+<style is:global id="fix-elegir-only-question">
+  .elegir-img {
+    display: none !important;
+  }
+
+  .reply-box .elegir-img,
+  .form-box .elegir-img,
+  .pregunta-box .elegir-img,
+  .poll-box .elegir-img,
+  .rsvp-box .elegir-img,
+  .choice-buttons .elegir-img,
+  .response-options .elegir-img,
+  [data-reply-form] .elegir-img,
+  [data-question] .elegir-img,
+  .question-card .elegir-img,
+  .ask-box .elegir-img {
+    display: block !important;
+    margin: 6px auto 12px !important;
+    width: min(86%, 290px) !important;
+    max-height: 110px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-elegir-between-text-and-btns">
+  .elegir-img {
+    display: none !important;
+  }
+
+  .elegir-img.elegir-inline {
+    display: block !important;
+    margin: 8px auto 12px !important;
+    width: min(86%, 280px) !important;
+    max-height: 92px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-elegir-size-tight">
+  .elegir-img.elegir-inline {
+    display: block !important;
+    margin: 2px auto 6px !important;
+    width: min(94%, 335px) !important;
+    max-height: none !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .choice-buttons,
+  .response-options {
+    margin-bottom: 6px !important;
+    gap: 8px !important;
+  }
+
+  .choice-buttons button,
+  .response-options button,
+  [data-page] button[class*="option"],
+  [data-page] button[class*="choice"] {
+    min-height: 46px !important;
+    padding: 10px 16px !important;
+  }
+
+  .book-page .paper-note,
+  .book-page .page-content,
+  [data-page] .paper-note {
+    padding-bottom: 6px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .book-nav,
+  .page-nav,
+  .nav-buttons {
+    margin-top: 6px !important;
+    padding-top: 8px !important;
+  }
+</style>
+
+<style is:global id="fix-elegir-space-tight">
+  .elegir-img.elegir-inline {
+    display: block !important;
+    margin: 0 auto 2px !important;
+    width: min(92%, 320px) !important;
+    max-height: 76px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .elegir-img.elegir-inline + p,
+  .choice-buttons,
+  .response-options {
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+    gap: 6px !important;
+  }
+
+  .choice-buttons button,
+  .response-options button,
+  [data-page] button[class*="option"],
+  [data-page] button[class*="choice"] {
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    font-size: clamp(0.96rem, 3.9vw, 1.08rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .book-page,
+  .book-page .paper-note,
+  .book-page .page-content,
+  [data-page] .paper-note {
+    padding-top: 8px !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+    flex: 0 1 auto !important;
+    overflow: visible !important;
+  }
+
+  .book-nav,
+  .page-nav,
+  .nav-buttons {
+    margin-top: 4px !important;
+    padding-top: 6px !important;
+  }
+</style>
+
+<style is:global id="fix-reply-modal-clean">
+  #confirm-reply-choice,
+  .reply-modal-choice,
+  #confirm-reply-cancel,
+  .reply-modal-cancel {
+    display: none !important;
+  }
+
+  .reply-modal-card {
+    background: #FFFFFF !important;
+    border-radius: 24px !important;
+    padding: 26px 22px 22px !important;
+    width: min(88vw, 310px) !important;
+    text-align: center !important;
+    box-shadow: 0 18px 45px rgba(45, 24, 88, 0.16) !important;
+  }
+
+  .reply-modal-title,
+  #confirm-reply-title {
+    margin: 0 0 18px !important;
+    font-size: 1.32rem !important;
+    font-weight: 700 !important;
+    color: #3C2F47 !important;
+  }
+
+  .reply-modal-actions {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .reply-modal-yes,
+  #confirm-reply-yes {
+    width: 100% !important;
+    max-width: 200px !important;
+    min-height: 46px !important;
+    border-radius: 999px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    background: #8B5CD6 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #8B5CD6 !important;
+  }
+</style>
+<script is:inline id="fix-reply-confirm-script">
+(() => {
+  if (window.__nelliReplyConfirmBound) return;
+  window.__nelliReplyConfirmBound = true;
+
+  const modal = document.getElementById("confirm-reply-modal");
+  const btnYes = document.getElementById("confirm-reply-yes");
+  const statusMsg = document.getElementById("statusMsg");
+  if (!modal || !btnYes) return;
+
+  let pendingValue = null;
+  let pendingBtn = null;
+  let locked = false;
+
+  const isOptionButton = (btn) => {
+    if (!btn || btn.closest("#confirm-reply-modal")) return false;
+    if (btn.classList.contains("choice-btn") || btn.hasAttribute("data-choice") || btn.hasAttribute("data-respuesta")) {
+      return true;
+    }
+    const t = (btn.textContent || "").replace(/\s+/g, " ").trim();
+    return /^(sí,\s*me encantaría!?|no,\s*gracias)$/i.test(t);
+  };
+
+  const getOptionButtons = () =>
+    Array.from(document.querySelectorAll("button")).filter(isOptionButton);
+
+  const openModal = (btn) => {
+    pendingBtn = btn;
+    pendingValue = (
+      btn.getAttribute("data-choice") ||
+      btn.getAttribute("data-respuesta") ||
+      btn.textContent ||
+      ""
+    ).replace(/\s+/g, " ").trim();
+    btnYes.disabled = false;
+    btnYes.textContent = "Sí";
+    modal.hidden = false;
+    modal.style.display = "flex";
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    modal.style.display = "none";
+    pendingValue = null;
+    pendingBtn = null;
+  };
+
+  const saveToSupabase = async (respuesta) => {
+    const payload = {
+      choice: respuesta,
+      note: "",
+      user_agent: navigator.userAgent.slice(0, 240)
+    };
+    localStorage.setItem("nelli_2027_reply", JSON.stringify({ ...payload, date: new Date().toISOString() }));
+
+    if (typeof window.guardarRespuestaNelli === "function") {
+      return await window.guardarRespuestaNelli(respuesta);
+    }
+
+    const sb = window.supabaseClient || window.supabase;
+    if (sb && typeof sb.from === "function") {
+      const { error } = await sb.from("respuestas_nelli").insert([payload]);
+      if (error) throw error;
+      return;
+    }
+
+    const bookApp = document.getElementById("bookApp");
+    const url =
+      (bookApp && bookApp.dataset.sbUrl) ||
+      window.SUPABASE_URL ||
+      document.querySelector('meta[name="supabase-url"]')?.content ||
+      "";
+    const key =
+      (bookApp && bookApp.dataset.sbKey) ||
+      window.SUPABASE_ANON_KEY ||
+      document.querySelector('meta[name="supabase-key"]')?.content ||
+      "";
+
+    if (!url || !key) return;
+
+    const res = await fetch(url + "/rest/v1/respuestas_nelli", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": key,
+        "Authorization": "Bearer " + key,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!isOptionButton(btn)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (locked) return;
+    openModal(btn);
+  }, true);
+
+  btnYes.addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (locked) {
+      closeModal();
+      return;
+    }
+    btnYes.disabled = true;
+    try {
+      await saveToSupabase(pendingValue || "confirmado");
+    } catch (err) {
+      console.error("[respuestas_nelli]", err);
+    }
+    locked = true;
+    getOptionButtons().forEach((b) => {
+      b.disabled = true;
+      b.classList.toggle("selected", b === pendingBtn);
+      if (b !== pendingBtn) b.style.opacity = "0.45";
+    });
+    if (statusMsg) statusMsg.textContent = "Respuesta guardada."; closeModal(); if (typeof window.abrirModalGuardadoNelli === "function") window.abrirModalGuardadoNelli();
+  });
+})();
+</script>
+
+
+<div id="saved-reply-modal" class="reply-modal-backdrop" hidden>
+  <div class="reply-modal-card" role="dialog" aria-modal="true" aria-labelledby="saved-reply-title">
+    <p id="saved-reply-title" class="reply-modal-title">Respuesta guardada.</p>
+    <div class="reply-modal-actions">
+      <button type="button" id="saved-reply-ok" class="reply-modal-yes">Listo</button>
+    </div>
+  </div>
+</div>
+
+<style is:global id="fix-saved-modal-style">
+  #statusMsg,
+  .status-msg {
+    display: none !important;
+  }
+
+  #saved-reply-modal .reply-modal-card {
+    background: #FFFFFF !important;
+    border-radius: 24px !important;
+    padding: 26px 22px 22px !important;
+    width: min(88vw, 310px) !important;
+    text-align: center !important;
+    box-shadow: 0 18px 45px rgba(45, 24, 88, 0.16) !important;
+  }
+
+  #saved-reply-title {
+    margin: 0 0 18px !important;
+    font-size: 1.32rem !important;
+    font-weight: 700 !important;
+    color: #3C2F47 !important;
+  }
+
+  #saved-reply-ok {
+    width: 100% !important;
+    max-width: 200px !important;
+    min-height: 46px !important;
+    border-radius: 999px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    background: #8B5CD6 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #8B5CD6 !important;
+  }
+</style>
+<script is:inline id="fix-saved-modal-script">
+(() => {
+  const confirmModal = document.getElementById("confirm-reply-modal");
+  const savedModal = document.getElementById("saved-reply-modal");
+  const btnOk = document.getElementById("saved-reply-ok");
+  if (!savedModal) return;
+
+  const openSavedModal = () => {
+    if (confirmModal) {
+      confirmModal.hidden = true;
+      confirmModal.style.display = "none";
+    }
+    savedModal.hidden = false;
+    savedModal.style.display = "flex";
+  };
+
+  const closeSavedModal = () => {
+    savedModal.hidden = true;
+    savedModal.style.display = "none";
+  };
+
+  window.abrirModalGuardadoNelli = openSavedModal;
+
+  if (btnOk && !btnOk.dataset.boundSavedOk) {
+    btnOk.dataset.boundSavedOk = "1";
+    btnOk.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeSavedModal();
+    });
+  }
+
+  if (!savedModal.dataset.boundSavedBackdrop) {
+    savedModal.dataset.boundSavedBackdrop = "1";
+    savedModal.addEventListener("click", (e) => {
+      if (e.target === savedModal) closeSavedModal();
+    });
+  }
+})();
+</script>
