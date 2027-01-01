@@ -63,7 +63,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 05. Un detallito para ti -->
         <section class="book-page page-5" data-page="4">
           <div class="letter-card">
-            <h2>Un detallito para ti</h2>
+            <img src="/images/detallito.png" alt="Un detallito para ti" class="detallito-img" />
             <p>Espero que nunca te falten motivos para sonreír.</p>
             <p>Que sigas haciendo las cosas que te gustan, que disfrutes cada pequeño logro y que nunca dejes de perseguir aquello que te hace ilusión.</p>
             <p>Y, por supuesto, que tengas muchos días bonitos por delante. Te mando un abrazo enorme. 💗</p>
@@ -72,8 +72,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 06. Hola, 2027 -->
         <section class="book-page page-6" data-page="5">
-          <div class="year-hero">2027</div>
-          <h2>¡Un nuevo año está por comenzar!</h2>
+          <img src="/images/nuevo.png" alt="Un nuevo año está por comenzar" class="nuevo-img" />
           <p>Ojalá este 2027 venga cargado de experiencias bonitas, nuevos aprendizajes, metas cumplidas y muchísimas razones para estar feliz.</p>
           <p>Que sea un año de esos que se recuerdan con una sonrisa. ¡Que te vaya bonito en todo lo que te propongas!</p>
         </section>
@@ -1184,6 +1183,36 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .detalles-img {
     display: block !important;
     margin: 2px auto 6px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-detallito-box">
+  .book-page .paper-note,
+  .book-page .note-card,
+  .book-page [class*="card"],
+  .book-page [class*="box"],
+  [data-page] .paper-note {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    outline: none !important;
+  }
+  .detallito-img {
+    display: block !important;
+    margin: 4px auto 10px !important;
+    width: min(92%, 320px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-nuevo-img">
+  .nuevo-img {
+    display: block !important;
+    margin: 4px auto 10px !important;
     width: min(94%, 340px) !important;
     height: auto !important;
     object-fit: contain !important;
