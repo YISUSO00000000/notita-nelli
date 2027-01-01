@@ -33,6 +33,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
             <img src="/images/saludo.png" alt="Hola Nelli" class="saludo-img" />
             <p>Quería hacer algo diferente para despedir este añito y comenzar el siguiente. Así que se me ocurrió preparar estas pequeñas páginas para ti.</p>
             <p>No es nada extraordinario, simplemente un detallito que hice con mucho cariño y que espero que disfrutes.</p>
+          <img src="/images/yisus1.png" alt="Yisus" class="yisus1-img" />
             <div class="wax-seal">♡</div>
           </div>
         </section>
@@ -47,21 +48,18 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
             <span class="stamp">2026</span>
           </div>
           <p>Qué curioso es cómo comienzan algunas historias. A veces basta una conversación, un saludo o un mensaje para conocer a alguien nuevo.</p>
-          <p>Y poco a poco, entre pláticas y ocurrencias, empiezas a disfrutar esos pequeños momentos. Me alegra que hayamos coincidido. ☺️</p>
+          <p>Y poco a poco, entre pláticas y ocurrencias, empiezas a disfrutar esos pequeños momentos. Me alegra mucho que nuestros caminos hayan coincidido. ☺️</p>
+          <img src="/images/yisus2.png" alt="Yisus" class="yisus2-img" />
         </section>
 
         <!-- 04. Pequeños detalles -->
         <section class="book-page page-4" data-page="3">
-          <img src="/images/detalles.png" alt="Detalles" class="detalles-img" />
-          <p class="lead">Hay pequeñas cosas que hacen bonitas las conversaciones:</p>
-          <ul class="sticky-list">
-            <li>Una ocurrencia inesperada.</li>
-            <li>Una historia que termina dando risa.</li>
-            <li>Una canción que vale la pena compartir.</li>
-            <li>Un mensaje que llega en un buen momento.</li>
-            <li>Esas pequeñas cosas que hacen especial a cada persona.</li>
-          </ul>
-          <p class="closing-note">Y creo que tú tienes varias de ellas.</p>
+                    <img src="/images/detalles.png" alt="Detalles" class="detalles-img" />
+          <p>A veces, lo que hace especial a una persona no son las grandes cosas, sino esos pequeños detalles que la hacen única.</p>
+          <p>Una ocurrencia inesperada, una sonrisa que nace de una conversación, una historia que termina en risas o simplemente esa manera tan suya de ver las cosas.</p>
+          <p>Son detalles que quizá parecen pequeños, pero que poco a poco hacen que disfrutes conocer a alguien.</p>
+          <p>Y entre todas esas pequeñas cosas, he ido descubriendo algunas que me gustan mucho de ti. 💗</p>
+        
         </section>
 
         <!-- 05. Un detallito para ti -->
@@ -76,9 +74,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
         <!-- 06. Hola, 2027 -->
         <section class="book-page page-6" data-page="5">
-          <img src="/images/nuevo.png" alt="Un nuevo año está por comenzar" class="nuevo-img" />
-          <p>Ojalá este 2027 venga cargado de experiencias bonitas, nuevos aprendizajes, metas cumplidas y muchísimas razones para estar feliz.</p>
-          <p>Que sea un año de esos que se recuerdan con una sonrisa. ¡Que te vaya bonito en todo lo que te propongas!</p>
+                    <img src="/images/nuevo.png" alt="Un nuevo año está por comenzar" class="nuevo-img" />
+          <p>Espero que este 2027 te traiga muchas cosas bonitas, Nelli. Que cumplas esas metas que tienes en mente, que descubras cosas nuevas y que nunca te falten motivos para sonreír.</p>
+          <p>Y ojalá que entre todos esos momentos bonitos también haya espacio para seguir compartiendo algunas pláticas, risas y ocurrencias. Me gustaría que así fuera. 💗</p>
+        
         </section>
 
         <!-- 07. Una pregunta especial -->
@@ -105,6 +104,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           <p>Y bueno... hasta aquí llega este pequeño detallito. Espero que te haya gustado y que te haya sacado aunque sea una sonrisita.</p>
           <p>Gracias por leerlo y por compartir un poquito de tu tiempo conmigo. ¡Que tengas un hermoso 2027! 💗</p>
           <p class="signature">Con cariño, Yisus.</p>
+          <img src="/images/yisus.png" alt="Yisus" class="yisus-img" />
         </section>
       </div>
 
@@ -701,7 +701,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain;
     margin-top: clamp(10px, 2vh, 18px);
     box-shadow: none !important;
-    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
+    filter: none !important;
     pointer-events: none;
     position: relative;
     z-index: 2;
@@ -752,7 +752,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain !important;
     margin: clamp(14px, 3vh, 28px) auto !important;
     display: block !important;
-    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
+    filter: none !important;
   }
 
   /* Ocultar definitivamente textos no deseados */
@@ -799,7 +799,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     object-fit: contain !important;
     margin: clamp(10px, 2vh, 20px) auto !important;
     display: block !important;
-    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
+    filter: none !important;
     box-shadow: none !important;
   }
 
@@ -880,7 +880,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     margin: 0 !important;
     z-index: 3 !important;
     pointer-events: none !important;
-    filter: saturate(1.55) hue-rotate(-8deg) brightness(0.92) contrast(1.08) !important;
+    filter: none !important;
     box-shadow: none !important;
   }
 
@@ -1788,5 +1788,416 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
       if (e.target === savedModal) closeSavedModal();
     });
   }
+})();
+</script>
+
+
+
+<style is:global id="fix-page4-fit">
+  .book-page.page-4 {
+    justify-content: center !important;
+    gap: clamp(4px, 0.9vh, 8px) !important;
+    padding: 2px 4px 6px !important;
+  }
+
+  .book-page.page-4 .detalles-img {
+    margin: 0 auto 2px !important;
+    width: min(84%, 275px) !important;
+    max-height: clamp(72px, 13vh, 108px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .book-page.page-4 p {
+    font-size: clamp(0.92rem, 3.65vw, 1.04rem) !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+  }
+</style>
+
+<style is:global id="fix-seal-clickable">
+  .book-page.page-1.active .cover-bow-img {
+    position: absolute !important;
+    top: calc(var(--flap-top) + var(--flap-height) - (var(--bow-size) * 0.46)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) scale(1) !important;
+    width: var(--bow-size) !important;
+    height: auto !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 20 !important;
+    transform-origin: 50% 50% !important;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s ease, filter 0.14s ease !important;
+  }
+
+  .book-page.page-1.active .cover-bow-img:hover {
+    transform: translateX(-50%) scale(1.05) !important;
+    filter: drop-shadow(0 6px 14px rgba(139, 92, 214, 0.28)) !important;
+  }
+
+  .book-page.page-1.active .cover-bow-img:active {
+    transform: translateX(-50%) scale(0.95) !important;
+    filter: drop-shadow(0 2px 6px rgba(139, 92, 214, 0.2)) !important;
+  }
+</style>
+<script is:inline id="fix-seal-clickable-script">
+(() => {
+  if (window.__nelliSealClickBound) return;
+  window.__nelliSealClickBound = true;
+
+  const getSeal = () => document.querySelector(".book-page.page-1.active .cover-bow-img");
+
+  document.addEventListener("click", (e) => {
+    const seal = getSeal();
+    if (!seal) return;
+
+    const directHit = e.target && e.target.closest && e.target.closest(".cover-bow-img");
+    const rect = seal.getBoundingClientRect();
+    const insideRect =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+
+    if (!directHit && !insideRect) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const openBtn = document.getElementById("openBookBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    if (openBtn) openBtn.click();
+    else if (nextBtn) nextBtn.click();
+  }, true);
+})();
+</script>
+
+<style is:global id="fix-yisus-img">
+  .book-page.page-8 {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 0 !important;
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .book-page.page-8 .quiero-img {
+    margin: 0 auto 2px !important;
+    max-height: clamp(80px, 14vh, 128px) !important;
+    width: min(86%, 300px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .book-page.page-8 p {
+    font-size: clamp(0.95rem, 3.8vw, 1.08rem) !important;
+    line-height: 1.32 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .book-page.page-8 .signature {
+    margin-bottom: 0 !important;
+  }
+
+  .book-page.page-8 .yisus-img {
+    display: block !important;
+    margin: 0 auto !important;
+    width: min(96%, 350px) !important;
+    height: clamp(210px, 34vh, 300px) !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: translateY(clamp(16px, 3.2vh, 32px)) !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+
+<style is:global id="fix-yisus1-img">
+  .book-page.page-2,
+  .book-page[data-page="1"] {
+    overflow: visible !important;
+  }
+
+  .book-page.page-2 .yisus1-img,
+  .book-page[data-page="1"] .yisus1-img {
+    display: block !important;
+    margin: 4px auto 2px !important;
+    width: auto !important;
+    max-width: min(76%, 245px) !important;
+    height: auto !important;
+    max-height: clamp(105px, 17.5vh, 155px) !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    overflow: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+<script is:inline id="fix-yisus2-script">
+(() => {
+  const mount = () => {
+    const page3 =
+      document.querySelector('.book-page.page-3') ||
+      document.querySelector('.book-page[data-page="2"]');
+    if (!page3) return;
+    if (page3.querySelector('.yisus2-img')) return;
+
+    const img = document.createElement('img');
+    img.src = '/images/yisus2.png';
+    img.alt = 'Yisus';
+    img.className = 'yisus2-img';
+    page3.appendChild(img);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+
+<style is:global id="fix-yisus2-img">
+  .book-page.page-3,
+  .book-page[data-page="2"],
+  .book-page.page-3 .book-sheet,
+  .book-page[data-page="2"] .book-sheet {
+    overflow: visible !important;
+    padding-bottom: clamp(12px, 2.5vh, 22px) !important;
+  }
+
+  .book-page.page-3 .yisus2-img,
+  .book-page[data-page="2"] .yisus2-img {
+    display: block !important;
+    margin: 4px auto 8px !important;
+    width: auto !important;
+    max-width: min(72%, 230px) !important;
+    height: auto !important;
+    max-height: clamp(92px, 15vh, 136px) !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    overflow: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+
+<style is:global id="fix-yisus3-img">
+  .book-page.page-5,
+  .book-page[data-page="4"],
+  .book-page.page-5 .book-sheet,
+  .book-page[data-page="4"] .book-sheet {
+    overflow: visible !important;
+    padding-bottom: clamp(12px, 2.5vh, 22px) !important;
+  }
+
+  .book-page.page-5 .yisus3-img,
+  .book-page[data-page="4"] .yisus3-img {
+    display: block !important;
+    margin: 4px auto 8px !important;
+    width: auto !important;
+    max-width: min(72%, 230px) !important;
+    height: auto !important;
+    max-height: clamp(92px, 15vh, 136px) !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    overflow: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+<script is:inline id="fix-yisus3-script">
+(() => {
+  const mount = () => {
+    const page5 =
+      document.querySelector('.book-page.page-5') ||
+      document.querySelector('.book-page[data-page="4"]');
+    if (!page5) return;
+    if (page5.querySelector('.yisus3-img')) return;
+
+    const img = document.createElement('img');
+    img.src = '/images/yisus3.png';
+    img.alt = 'Yisus';
+    img.className = 'yisus3-img';
+    page5.appendChild(img);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+
+<style is:global id="fix-yisus4-img">
+  .book-page.page-6,
+  .book-page[data-page="5"],
+  .book-page.page-6 .book-sheet,
+  .book-page[data-page="5"] .book-sheet {
+    overflow: visible !important;
+    padding-bottom: clamp(12px, 2.5vh, 22px) !important;
+  }
+
+  .book-page.page-6 .yisus4-img,
+  .book-page[data-page="5"] .yisus4-img {
+    display: block !important;
+    margin: 4px auto 8px !important;
+    width: auto !important;
+    max-width: min(72%, 230px) !important;
+    height: auto !important;
+    max-height: clamp(92px, 15vh, 136px) !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    overflow: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+<script is:inline id="fix-yisus4-script">
+(() => {
+  const mount = () => {
+    const page6 =
+      document.querySelector('.book-page.page-6') ||
+      document.querySelector('.book-page[data-page="5"]');
+    if (!page6) return;
+    if (page6.querySelector('.yisus4-img')) return;
+
+    const img = document.createElement('img');
+    img.src = '/images/yisus4.png';
+    img.alt = 'Yisus';
+    img.className = 'yisus4-img';
+    page6.appendChild(img);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+<script is:inline id="fix-yisus5-script">
+(() => {
+  const mount = () => {
+    const page7 =
+      document.querySelector('.book-page.page-7') ||
+      document.querySelector('.book-page[data-page="6"]');
+    if (!page7) return;
+    if (page7.querySelector('.yisus5-img')) return;
+
+    const img = document.createElement('img');
+    img.src = '/images/yisus5.png';
+    img.alt = 'Yisus';
+    img.className = 'yisus5-img';
+    page7.appendChild(img);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+
+<style is:global id="fix-yisus5-img">
+  .book-page.page-7,
+  .book-page[data-page="6"] {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    padding-bottom: 6px !important;
+    overflow: visible !important;
+  }
+
+  .book-page.page-7 .book-sheet,
+  .book-page[data-page="6"] .book-sheet {
+    overflow: visible !important;
+  }
+
+  .book-page.page-7 .yisus5-img,
+  .book-page[data-page="6"] .yisus5-img {
+    display: block !important;
+    margin: auto auto 0 !important;
+    width: auto !important;
+    max-width: min(70%, 220px) !important;
+    height: auto !important;
+    max-height: clamp(92px, 14.5vh, 134px) !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: translateY(0) !important;
+    overflow: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+</style>
+
+<style is:global id="hide-top-pills">
+  .music-toggle,
+  .piano-toggle,
+  .cover-pill,
+  .home-pill,
+  #musicBtn,
+  #pianoBtn,
+  #homeBtn,
+  [data-music-toggle],
+  [data-home-btn] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+</style>
+<script is:inline id="remove-top-pills-script">
+(() => {
+  const cleanPills = () => {
+    const targets = document.querySelectorAll(
+      '.music-toggle, .piano-toggle, .cover-pill, .home-pill, #musicBtn, #pianoBtn, #homeBtn, button, a, span, div'
+    );
+
+    targets.forEach((el) => {
+      if (!el || !el.parentElement) return;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      const isPillText =
+        txt === '♪ Piano' ||
+        txt === 'Piano' ||
+        txt === 'Portada' ||
+        txt === '♪ Piano Portada';
+
+      const isPillEl =
+        el.matches('.music-toggle, .piano-toggle, .cover-pill, .home-pill, #musicBtn, #pianoBtn, #homeBtn') ||
+        (isPillText && el.children.length === 0 && txt.length <= 16);
+
+      if (isPillEl) {
+        el.remove();
+      }
+    });
+
+    // Limpiar contenedores superiores que queden vacíos tras borrar los botones
+    document.querySelectorAll('.top-bar, .page-header, .book-topbar, .controls-top').forEach((bar) => {
+      if (!bar.textContent || bar.textContent.trim() === '') {
+        bar.remove();
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanPills, { once: true });
+  } else {
+    cleanPills();
+  }
+
+  new MutationObserver(cleanPills).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
 })();
 </script>
