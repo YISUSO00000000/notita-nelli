@@ -80,7 +80,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <!-- 07. Una pregunta especial -->
         <section class="book-page page-7" data-page="6">
           <p class="intro-q">Y antes de terminar, quería preguntarte algo...</p>
-          <h2 class="main-q">¿Te gustaría formar parte de mi 2027? 💗</h2>
+          <img src="/images/gustar.png" alt="¿Te gustaría formar parte de mi 2027?" class="gustar-img" />
           <p class="sub-q">Me gustaría que siguiéramos compartiendo conversaciones, risas y pequeños momentos. ¿Qué dices?</p>
 
           <form class="reply-form" id="replyForm">
@@ -1213,6 +1213,16 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .nuevo-img {
     display: block !important;
     margin: 4px auto 10px !important;
+    width: min(94%, 340px) !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
+
+<style is:global id="fix-gustar-img">
+  .gustar-img {
+    display: block !important;
+    margin: 6px auto 12px !important;
     width: min(94%, 340px) !important;
     height: auto !important;
     object-fit: contain !important;
